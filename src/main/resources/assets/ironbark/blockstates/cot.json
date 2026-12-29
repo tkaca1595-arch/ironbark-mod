@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ironbark:block/cot"
+    },
+    "facing=east": {
+      "model": "ironbark:block/cot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ironbark:block/cot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ironbark:block/cot",
+      "y": 270
+    }
+  }
+}

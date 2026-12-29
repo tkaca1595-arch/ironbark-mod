@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ironbark:block/chair"
+    },
+    "facing=east": {
+      "model": "ironbark:block/chair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ironbark:block/chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ironbark:block/chair",
+      "y": 270
+    }
+  }
+}

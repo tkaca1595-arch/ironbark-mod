@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ironbark",
+  "version": "1.0.0",
+  "name": "Ironbark Film Props",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.film.ironbark.IronbarkMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
