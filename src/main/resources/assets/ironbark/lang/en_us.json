@@ -8,5 +8,10 @@
   "block.ironbark.cabinet": "Cabinet",
   "block.ironbark.stove": "Stove",
   "block.ironbark.radio": "Radio",
-  "block.ironbark.lamp": "Lamp"
+  "block.ironbark.lamp": "Lamp",
+  "item.ironbark.van": "White Van",
+  "entity.ironbark.van": "White Van",
+  "item.ironbark.tie": "Tie",
+  "entity.ironbark.ranger": "Ranger",
+  "item.ironbark.ranger_spawn_egg": "Ranger Spawn Egg"
 }
