@@ -7,6 +7,13 @@ import net.minecraft.entity.EntityDimensions;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.item.ArmorItem;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
+import net.minecraft.entity.EntityDimensions;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.SpawnEggItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.AbstractBlock;
@@ -25,6 +32,11 @@ import java.util.List;
 public class IronbarkMod implements ModInitializer {
     private static final List<Item> ITEMS = new ArrayList<>();
     public static Item SHELL;
+    public static Item VAN_ITEM;
+    public static final EntityType<VanEntity> VAN = FabricEntityTypeBuilder
+            .<VanEntity>create(SpawnGroup.MISC, VanEntity::new)
+            .dimensions(EntityDimensions.fixed(2.2f, 2.2f))
+            .build();
     public static Item SHOTGUN;
     public static Item TIE;
     public static Item VAN_ITEM;

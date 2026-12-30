@@ -3,66 +3,39 @@ package com.film.ironbark;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.MovementType;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
+import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
-public class VanEntity extends Entity {
-    private float speed;
-
-    public VanEntity(EntityType<?> type, World world) {
+/** Фургон: правий клік - сісти, Shift + удар - забрати. */
+public class VanEntity extends PathAwareEntity {
+    public VanEntity(EntityType<? extends PathAwareEntity> type, World world) {
         super(type, world);
         setStepHeight(1.0f);
+        setPersistent();
     }
 
     @Override
-    public void tick() {
-        super.tick();
-        if (!isLogicalSideForUpdatingMovement()) {
-            setVelocity(Vec3d.ZERO);
-            return;
-        }
-        float forward = 0;
-        float side = 0;
-        LivingEntity driver = getControllingPassenger();
-        if (driver != null) {
-            forward = driver.forwardSpeed;
-            side = driver.sidewaysSpeed;
-        }
-        if (forward > 0) speed = Math.min(speed + 0.02f, 0.55f);
-        else if (forward < 0) speed = Math.max(speed - 0.03f, -0.2f);
-        else speed *= 0.92f;
-
-        if (Math.abs(speed) > 0.01f) {
-            setYaw(getYaw() - Math.signum(side) * 3.5f * Math.signum(speed) * Math.min(1f, Math.abs(speed) * 4));
-        }
-        float rad = getYaw() * MathHelper.RADIANS_PER_DEGREE;
-        double fall = isOnGround() ? -0.08 : getVelocity().y - 0.08;
-        setVelocity(-MathHelper.sin(rad) * speed, fall, MathHelper.cos(rad) * speed);
-        move(MovementType.SELF, getVelocity());
-        if (horizontalCollision) speed *= 0.5f;
-    }
-
-    @Override
-    public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (player.isSneaking()) return ActionResult.PASS;
+    protected ActionResult interactMob(PlayerEntity player, Hand hand) {
+        if (player.isSneaking() || getPassengerList().size() >= 2) return ActionResult.PASS;
         if (!getWorld().isClient) player.startRiding(this);
         return ActionResult.success(getWorld().isClient);
     }
 
     @Override
     public boolean damage(DamageSource source, float amount) {
-        if (getWorld().isClient || isRemoved()) return true;
-        if (source.getAttacker() instanceof PlayerEntity player && !hasPassengers()) {
-            if (!player.getAbilities().creativeMode) dropItem(IronbarkMod.VAN_ITEM);
+        if (source.isOf(DamageTypes.OUT_OF_WORLD) || source.isOf(DamageTypes.GENERIC_KILL)) {
+            return super.damage(source, amount);
+        }
+        if (!getWorld().isClient && source.getAttacker() instanceof PlayerEntity player && player.isSneaking()) {
+            if (!player.getAbilities().creativeMode) dropStack(new ItemStack(IronbarkMod.VAN_ITEM));
             discard();
-            return true;
         }
         return false;
     }
@@ -74,29 +47,40 @@ public class VanEntity extends Entity {
 
     @Override
     public LivingEntity getControllingPassenger() {
-        return getFirstPassenger() instanceof LivingEntity living ? living : null;
+        return getFirstPassenger() instanceof PlayerEntity player ? player : null;
+    }
+
+    @Override
+    protected void tickControlled(PlayerEntity driver, Vec3d input) {
+        super.tickControlled(driver, input);
+        float turn = driver.sidewaysSpeed * 4f;
+        if (driver.forwardSpeed < 0) turn = -turn;
+        setYaw(getYaw() - turn);
+        prevYaw = bodyYaw = headYaw = getYaw();
+    }
+
+    @Override
+    protected Vec3d getControlledMovementInput(PlayerEntity driver, Vec3d input) {
+        float forward = driver.forwardSpeed;
+        return new Vec3d(0, 0, forward > 0 ? forward : forward * 0.4f);
+    }
+
+    @Override
+    protected float getSaddledSpeed(PlayerEntity driver) {
+        return 0.3f;
     }
 
     @Override
     protected void updatePassengerPosition(Entity passenger, Entity.PositionUpdater updater) {
         if (!hasPassenger(passenger)) return;
-        double x = getPassengerList().indexOf(passenger) == 0 ? 0.45 : -0.45;
-        Vec3d seat = new Vec3d(x, 0, 0.7).rotateY(-getYaw() * MathHelper.RADIANS_PER_DEGREE);
-        updater.accept(passenger, getX() + seat.x, getY() + 0.6 + passenger.getHeightOffset(), getZ() + seat.z);
+        double side = getPassengerList().indexOf(passenger) == 0 ? 0.45 : -0.45;
+        Vec3d offset = new Vec3d(side, 0, 1.1).rotateY((float) -Math.toRadians(getYaw()));
+        updater.accept(passenger, getX() + offset.x, getY() + 0.7 + passenger.getHeightOffset(), getZ() + offset.z);
     }
 
     @Override
-    public boolean canHit() { return !isRemoved(); }
+    public boolean isPushable() { return false; }
 
     @Override
-    public boolean isCollidable() { return true; }
-
-    @Override
-    protected void initDataTracker() {}
-
-    @Override
-    protected void readCustomDataFromNbt(NbtCompound nbt) {}
-
-    @Override
-    protected void writeCustomDataToNbt(NbtCompound nbt) {}
+    public boolean cannotDespawn() { return true; }
 }

@@ -9,7 +9,7 @@
       "com.film.ironbark.IronbarkMod"
     ],
     "client": [
-      "com.film.ironbark.client.IronbarkClient"
+      "com.film.ironbark.IronbarkClient"
     ]
   },
   "depends": {
