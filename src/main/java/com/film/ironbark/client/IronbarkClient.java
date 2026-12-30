@@ -12,7 +12,6 @@ public class IronbarkClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(IronbarkMod.VAN, VanRenderer::new);
-        EntityRendererRegistry.register(IronbarkMod.RANGER, RangerRenderer::new);
 
         ModelPart green = Parts.of(new float[][]{{-1.5f,0f,-3f,3f,2f,1f},{-1f,2f,-2.8f,2f,2f,0.8f},{-1.5f,4f,-2.8f,3f,2f,0.8f},{-1.5f,8f,-2.8f,3f,1f,0.8f}});
         ModelPart gold = Parts.of(new float[][]{{-1.5f,6f,-2.8f,3f,2f,0.8f},{-1f,9f,-2.8f,2f,1f,0.8f}});

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ironbark",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Ironbark Film Props",
   "environment": "*",
   "entrypoints": {
@@ -9,7 +9,7 @@
       "com.film.ironbark.IronbarkMod"
     ],
     "client": [
-      "com.film.ironbark.IronbarkClient"
+      "com.film.ironbark.client.IronbarkClient"
     ]
   },
   "depends": {

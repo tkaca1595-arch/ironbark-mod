@@ -1,20 +1,10 @@
 package com.film.ironbark;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.entity.EntityDimensions;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.item.ArmorItem;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
-import net.minecraft.entity.EntityDimensions;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnGroup;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.item.SpawnEggItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -32,11 +22,6 @@ import java.util.List;
 public class IronbarkMod implements ModInitializer {
     private static final List<Item> ITEMS = new ArrayList<>();
     public static Item SHELL;
-    public static Item VAN_ITEM;
-    public static final EntityType<VanEntity> VAN = FabricEntityTypeBuilder
-            .<VanEntity>create(SpawnGroup.MISC, VanEntity::new)
-            .dimensions(EntityDimensions.fixed(2.2f, 2.2f))
-            .build();
     public static Item SHOTGUN;
     public static Item TIE;
     public static Item VAN_ITEM;
@@ -44,9 +29,6 @@ public class IronbarkMod implements ModInitializer {
     public static final EntityType<VanEntity> VAN = Registry.register(Registries.ENTITY_TYPE, id("van"),
             FabricEntityTypeBuilder.<VanEntity>create(SpawnGroup.MISC, VanEntity::new)
                     .dimensions(EntityDimensions.fixed(2.2f, 2.2f)).trackRangeBlocks(96).build());
-    public static final EntityType<RangerEntity> RANGER = Registry.register(Registries.ENTITY_TYPE, id("ranger"),
-            FabricEntityTypeBuilder.<RangerEntity>create(SpawnGroup.MISC, RangerEntity::new)
-                    .dimensions(EntityDimensions.fixed(0.6f, 1.95f)).build());
 
     private static Identifier id(String name) { return new Identifier("ironbark", name); }
 
@@ -84,8 +66,6 @@ public class IronbarkMod implements ModInitializer {
         SHOTGUN = gun;
         TIE = item("tie", new TieItem(new Item.Settings().maxCount(1)));
         VAN_ITEM = item("van", new VanItem(new Item.Settings().maxCount(1)));
-        item("ranger_spawn_egg", new SpawnEggItem(RANGER, 0x34523C, 0x968058, new Item.Settings()));
-        FabricDefaultAttributeRegistry.register(RANGER, MobEntity.createMobAttributes());
 
         Registry.register(Registries.ITEM_GROUP, id("main"), FabricItemGroup.builder()
                 .displayName(Text.translatable("itemGroup.ironbark"))

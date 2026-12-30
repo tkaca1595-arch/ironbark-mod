@@ -3,7 +3,7 @@
   "package": "com.film.ironbark.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "BipedPoseMixin"
+    "ShotgunPoseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

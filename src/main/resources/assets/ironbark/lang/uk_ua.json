@@ -11,7 +11,5 @@
   "block.ironbark.lamp": "Лампа",
   "item.ironbark.van": "Білий фургон",
   "entity.ironbark.van": "Білий фургон",
-  "item.ironbark.tie": "Краватка",
-  "entity.ironbark.ranger": "Рейнджер",
-  "item.ironbark.ranger_spawn_egg": "Яйце виклику рейнджера"
+  "item.ironbark.tie": "Краватка"
 }

@@ -5,10 +5,10 @@ Ironbark Film Props (Minecraft 1.20.1, Fabric)
 2. Розпакуй архів і відкрий у IDEA файл build.gradle як проєкт.
 3. У налаштуваннях Gradle вибери Gradle 8.8 та JDK 17. Дочекайся завантаження.
 4. Панель Gradle > Tasks > build > build.
-5. Готовий мод: build/libs/ironbark-1.0.0.jar
+5. Готовий мод: build/libs/ironbark-1.2.0.jar
 
 ЯК ВСТАНОВИТИ
-Встанови Fabric Loader для 1.20.1. Поклади в папку mods: ironbark-1.0.0.jar та Fabric API.
+Встанови Fabric Loader для 1.20.1. Поклади в папку mods: ironbark-1.2.0.jar та Fabric API.
 
 КЕРУВАННЯ
 Усе лежить у креативній вкладці Ironbark.
@@ -19,4 +19,3 @@ Ironbark Film Props (Minecraft 1.20.1, Fabric)
 Версія 1.1
 Білий фургон: постав предметом на землю, натисни на нього, щоб сісти. W/S - газ і назад, A/D - повороти, Shift - вийти. Удар по порожньому фургону прибирає його.
 Краватка: тримай у руці та натисни "використати", щоб одягнути (слот нагрудника).
-Рейнджер: постав яйцем виклику.
